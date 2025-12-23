@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Axiom AI — Where Reason Meets Code</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="Jarvisgui.css">
+  <link rel="icon" type="image/x-icon" href="axiom.png">
+</head>
+<body>
+  <style>
+    
+  </style>
+  <div id="recordingIndicator" class="recording"></div>
+
+ <!-- Toggle button, fixed on left -->
+<button class="ai-sidebar-toggle">
+  <i class="fa-solid fa-bars"></i>
+</button>
+
+<!-- LEFT SLIDING SIDEBAR -->
+<aside class="ai-sidebar">
+  <div class="ai-sidebar__top">
+    <nav class="ai-sidebar__nav">
+      <span class="ai-sidebar__brand-name">AXIOM</span>
+
+      <button class="ai-nav-item active" id="chatBtn">
+        <i class="fa-solid fa-message ai-nav-icon"></i>
+        <span class="ai-nav-label">Chat</span>
+      </button>
+      <button class="ai-nav-item" id="projectsBtn">
+        <i class="fa-regular fa-folder-open ai-nav-icon"></i>
+        <span class="ai-nav-label">Projects</span>
+      </button>
+      <button class="ai-nav-item" id="analyticsBtn">
+        <i class="fa-solid fa-chart-line ai-nav-icon"></i>
+        <span class="ai-nav-label">Analytics</span>
+      </button>
+      <button class="ai-nav-item" id="settingsBtn">
+        <i class="fa-solid fa-sliders ai-nav-icon"></i>
+        <span class="ai-nav-label">Settings</span>
+      </button>
+    </nav>
+
+    <!-- CHAT HISTORY LIST (under nav) -->
+    <div class="ai-sidebar__history" id="chatHistoryList"></div>
+  </div>
+</aside>
+
+<!-- ONLY ONE MAIN TAG -->
+<main class="main">
+  <!-- Header with AXIOM Brand + Controls -->
+  <header class="topbar">
+    <!-- ... your existing header code ... -->
+  </header>
+
+  <section id="conversation" class="conversation">
+    <div id="emptyState" class="conversation-empty">
+      Ask AXIOM anything – code, research, decisions.<br>
+      <small style="color: var(--text-muted);">
+        Voice + Analysis ready other features coming soon.
+      </small>
+    </div>
+  </section>
+
+  <footer class="input-bar">
+    <!-- ... your existing footer/input code ... -->
+  </footer>
+</main>
+
+<main class="main">
+  
+
+  <main class="main">
+  <!-- Header with AXIOM Brand + Controls -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="axiom-avatar" id="axiomAvatar"></div>
+    </div>
+    <div class="controls">
+      <button class="control-btn" id="copyBtn" title="Copy last response">
+        <i class="fas fa-copy"></i>
+      </button>
+      <div class="model-switcher" id="modelSwitcher">
+  <span class="model-name" id="currentModel">AXIOM 1.10</span>
+  <span class="model-version">default</span>
+  <span class="model-caret">▾</span>
+
+  <!-- Custom dropdown -->
+ <div class="model-menu" id="modelMenu">
+    <div class="model-item" data-value="llama-3.1-8b-instant">
+      AXIOM 1.10<small></small>
+    </div> 
+    <div class="model-item premium" data-value="llama-3.3-70b-versatile" data-premium="799">
+      AXIOM 2.10<small>(Premium)</small>
+    </div>
+    <div class="model-item premium" data-value="meta-llama/llama-4-scout-17b-16e-instruct" data-premium="6599">
+      AXIOM 3.10 <small>(Premium)</small>
+    </div>
+    <div class="model-item" data-value="qwen/qwen3-32b">
+      AXIOM 1.08 <small>(Free)</small>
+    </div>
+  </div>
+</div>
+<input type="hidden" id="modelSelector" value="llama-3.1-8b-instant">
+
+
+
+      <button class="control-btn" id="micBtn" title="Voice">
+        <i class="fas fa-microphone"></i>
+      </button>
+      <button class="control-btn" id="imageBtn" title="Generate Image">
+        <i class="fas fa-image"></i>
+      </button>
+      <!--<button class="control-btn login-top-btn" id="loginTopBtn" title="Login">
+        <i class="fas fa-user-lock"></i>
+        <span id="loginStatus">Login</span>
+      </button>-->
+    </div>
+  </header>
+</main>
+
+    <section id="conversation" class="conversation">
+      <div id="emptyState" class="conversation-empty">
+        Ask AXIOM anything – code, research, decisions.<br>
+        <small style="color: var(--text-muted);">Voice + Analysis ready other features coming soon.</small>
+      </div>
+    </section>
+
+    <footer class="input-bar">
+  <div class="input-inner">
+    <div class="input-shell">
+      <input id="input" class="input-field" placeholder="Message AXIOM...." />
+      <button class="input-icon" id="uploadBtn" title="Upload image/text">
+        <i class="fas fa-paperclip"></i>
+      </button>
+      <button id="sendBtn" class="send-button">
+        <i class="fas fa-paper-plane"></i>
+      </button>
+    </div>
+  </div>
+</footer>
+
+
+  <!-- Camera Vision (Hidden for now) -->
+  <div class="camera-container" style="display: none;">
+    <video id="video" autoplay playsinline></video>
+    <canvas id="canvas" class="canvas-hidden"></canvas>
+    <div class="camera-controls">
+      <button id="startBtn" class="btn btn-primary">Start Camera</button>
+      <button id="snapBtn" class="snapshot-btn" disabled> Analyze</button>
+      <button id="stopBtn" class="btn btn-danger" disabled>Stop</button>
+    </div>
+    <div id="results" class="results" style="display: none;"></div>
+  </div>
+
+  <script src="Jarvisgui.js"></script>
+</body>
+</html>
